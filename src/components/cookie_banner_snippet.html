@@ -1,0 +1,18 @@
+<script>
+// Minimal consent banner (illustrative; integrate with your CMP for production)
+(function(){
+  if(localStorage.getItem('cookieConsent')) return; 
+  var b=document.createElement('div');
+  b.style.cssText='position:fixed;bottom:0;left:0;right:0;padding:16px;background:#111;color:#fff;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;';
+  b.innerHTML='
+  <div style="max-width:70%">We use essential cookies to make our site work. With your consent, we'd also use analytics cookies to improve your experience.</div>
+  <div>
+    <button id="c-accept" style="padding:8px 12px">Accept all</button>
+    <button id="c-reject" style="padding:8px 12px">Reject non‑essential</button>
+  </div>';
+  document.body.appendChild(b);
+  function setConsent(v){ localStorage.setItem('cookieConsent', v); b.remove(); if(v==='all'){ window.dispatchEvent(new Event('consent-granted')); } }
+  document.getElementById('c-accept').onclick=function(){ setConsent('all'); }
+  document.getElementById('c-reject').onclick=function(){ setConsent('essential'); }
+})();
+</script>
